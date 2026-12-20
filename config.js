@@ -6,9 +6,11 @@
    bobot  = angka relatif, TIDAK harus berjumlah 100.
             Peluang sebuah hadiah = bobotnya dibagi jumlah semua bobot.
    zonk   = true berarti tidak ada hadiah ("Belum beruntung").
-   Contoh bawaan di bawah: 40 + 15 + 3 + 42 = 100, jadi:
-     Permen 40% | Snack/cokelat 15% | Mystery Box 3% | Belum beruntung 42%
-     Peluang dapat hadiah = 58%
+   Isi sekarang: 55 + 30 + 15 = 100, jadi:
+     Permen 55% | Jajanan 30% | Belum beruntung 15%
+     Peluang dapat hadiah = 85%
+   Mystery Box sengaja dinonaktifkan (bobot 0). Aktifkan lagi dengan
+   mengisi bobotnya, misalnya 3, dan kurangi bobot hadiah lain.
 
    Aturan lain:
    - Setiap ending BARU yang ditemukan pemain memberi 1 tiket putar.
@@ -19,9 +21,9 @@
    ===================================================================== */
 window.CB_CONFIG = {
   hadiah: [
-    { nama: 'Permen',             emoji: '🍬', bobot: 40 },
-    { nama: 'Snack atau cokelat', emoji: '🍫', bobot: 15 },
-    { nama: 'Mystery Box',        emoji: '🎁', bobot: 3 },
-    { nama: 'Belum beruntung',    emoji: '😅', bobot: 42, zonk: true }
+    { nama: 'Permen',          emoji: '🍬', bobot: 55 },
+    { nama: 'Jajanan',         emoji: '🍪', bobot: 30 },
+    { nama: 'Mystery Box',     emoji: '🎁', bobot: 0 },
+    { nama: 'Belum beruntung', emoji: '😅', bobot: 15, zonk: true }
   ]
 };
