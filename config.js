@@ -5,25 +5,25 @@
 
    bobot  = angka relatif, TIDAK harus berjumlah 100.
             Peluang sebuah hadiah = bobotnya dibagi jumlah semua bobot.
-   zonk   = true berarti tidak ada hadiah ("Belum beruntung").
-   Isi sekarang: 55 + 30 + 15 = 100, jadi:
-     Permen 55% | Jajanan 30% | Belum beruntung 15%
+   zonk   = true berarti tidak ada hadiah ("Kurang beruntung").
+   ikon   = gambar hadiah (folder img/hadiah). Kosongkan untuk memakai emoji.
+
+   Isi sekarang: 35 + 35 + 15 + 15 = 100, jadi:
+     Beng-Beng 35% | Superstar 35% | Misterius 15% | Kurang beruntung 15%
      Peluang dapat hadiah = 85%
-   Mystery Box sengaja dinonaktifkan (bobot 0). Aktifkan lagi dengan
-   mengisi bobotnya, misalnya 3, dan kurangi bobot hadiah lain.
 
    Aturan lain:
    - Setiap ending BARU yang ditemukan pemain memberi 1 tiket putar.
    - Hasil putaran ditentukan oleh nama pemain + nomor putaran, jadi nama
      yang sama selalu mendapat hasil yang sama di HP mana pun.
-   - Mau ganti nama hadiah (misalnya "Beng-Beng")? Cukup ubah tulisan nama.
-   - Mau tanpa zonk? Hapus baris "Belum beruntung" (atau isi bobot 0).
+   - Hadiah "Misterius" isinya Anda tentukan sendiri di booth.
+   - Mau tanpa zonk? Hapus baris "Kurang beruntung" (atau isi bobot 0).
    ===================================================================== */
 window.CB_CONFIG = {
   hadiah: [
-    { nama: 'Permen',          emoji: '🍬', bobot: 55 },
-    { nama: 'Jajanan',         emoji: '🍪', bobot: 30 },
-    { nama: 'Mystery Box',     emoji: '🎁', bobot: 0 },
-    { nama: 'Belum beruntung', emoji: '😅', bobot: 15, zonk: true }
+    { nama: 'Beng-Beng',        emoji: '🍫', ikon: 'img/hadiah/bengbeng.svg',  bobot: 35 },
+    { nama: 'Superstar',        emoji: '⭐', ikon: 'img/hadiah/superstar.svg', bobot: 35 },
+    { nama: 'Misterius',        emoji: '❓', ikon: 'img/hadiah/misterius.svg', bobot: 15 },
+    { nama: 'Kurang beruntung', emoji: '😅', ikon: 'img/hadiah/zonk.svg',      bobot: 15, zonk: true }
   ]
 };

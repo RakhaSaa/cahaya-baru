@@ -2618,6 +2618,8 @@ body{overflow-x:hidden}
 .plist .u{border:0;background:var(--sun);color:var(--sun-ink);border-radius:10px;padding:9px 14px;font:800 14px var(--serif);cursor:pointer}
 </style>
 <style>.devbox{border:2px dashed var(--sun)}.devbtns{display:flex;gap:8px;flex-wrap:wrap}.devbtns .btn{flex:1;min-width:140px;margin:0}</style>
+<style>.pi{width:1em;height:1em;vertical-align:-.14em;display:inline-block}.reel .it span{display:flex;justify-content:center}.prize .em{font-size:44px;line-height:1}</style>
+<style>.reel .it .pi{width:54px;height:54px}.plist .e .pi{width:34px;height:34px}.prize .em .pi{width:56px;height:56px}</style>
 <script src="config.js"></script>
 <script id="core">
 (function (g) {
@@ -2807,9 +2809,10 @@ body{overflow-x:hidden}
   /* ---------------- HADIAH (putaran) ---------------- */
   // Daftar bawaan. Bisa diganti lewat berkas config.js (lihat komentar di sana).
   var HADIAH_BAWAAN = [
-    { nama: 'Permen', emoji: '🍬', bobot: 55 },
-    { nama: 'Jajanan', emoji: '🍪', bobot: 30 },
-    { nama: 'Belum beruntung', emoji: '😅', bobot: 15, zonk: true }
+    { nama: 'Beng-Beng', emoji: '🍫', ikon: 'img/hadiah/bengbeng.svg', bobot: 35 },
+    { nama: 'Superstar', emoji: '⭐', ikon: 'img/hadiah/superstar.svg', bobot: 35 },
+    { nama: 'Misterius', emoji: '❓', ikon: 'img/hadiah/misterius.svg', bobot: 15 },
+    { nama: 'Kurang beruntung', emoji: '😅', ikon: 'img/hadiah/zonk.svg', bobot: 15, zonk: true }
   ];
   function hadiahList() {
     var cfg = g.CB_CONFIG, l = cfg && cfg.hadiah;
@@ -2817,9 +2820,9 @@ body{overflow-x:hidden}
     var out = [];
     l.forEach(function (x, i) {
       var w = Number(x && x.bobot);
-      if (x && x.nama && isFinite(w) && w > 0) out.push({ i: i, nama: String(x.nama), emoji: x.emoji ? String(x.emoji) : '🎁', bobot: w, zonk: !!x.zonk });
+      if (x && x.nama && isFinite(w) && w > 0) out.push({ i: i, nama: String(x.nama), emoji: x.emoji ? String(x.emoji) : '🎁', ikon: x.ikon ? String(x.ikon) : '', bobot: w, zonk: !!x.zonk });
     });
-    return out.length ? out : HADIAH_BAWAAN.map(function (x, i) { return { i: i, nama: x.nama, emoji: x.emoji, bobot: x.bobot, zonk: !!x.zonk }; });
+    return out.length ? out : HADIAH_BAWAAN.map(function (x, i) { return { i: i, nama: x.nama, emoji: x.emoji, ikon: x.ikon || '', bobot: x.bobot, zonk: !!x.zonk }; });
   }
   function normName(n) { return String(n || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
   function xmur3(s) {
@@ -3148,7 +3151,8 @@ body{overflow-x:hidden}
 
   /* ---------------- PUTAR HADIAH ---------------- */
   var spinning = false, pendingK = 0, claimArm = 0;
-  function itemHtml(x) { return '<div class="it"><span>' + x.emoji + '</span><small>' + esc(x.nama) + '</small></div>'; }
+  function ico(x) { return x.ikon ? '<img class="pi" src="' + esc(x.ikon) + '" alt="">' : x.emoji; }
+  function itemHtml(x) { return '<div class="it"><span>' + ico(x) + '</span><small>' + esc(x.nama) + '</small></div>'; }
   function buildStrip(win) {
     var list = CB.hadiahList(), h = '', i, N = 40, W = 32;
     for (i = 0; i < N; i++) h += itemHtml(i === W ? win : list[Math.floor(Math.random() * list.length)]);
@@ -3176,9 +3180,9 @@ body{overflow-x:hidden}
     var sp = spins().slice().reverse(), h = '';
     sp.forEach(function (x) {
       if (spinning && x.k === pendingK) return;
-      if (x.zonk) h += '<li class="z"><span class="e">' + x.emoji + '</span><span class="n">' + esc(x.nama) + '</span><span class="t">putaran ' + x.k + '</span></li>';
-      else if (x.claimed) h += '<li class="d"><span class="e">' + x.emoji + '</span><span class="n"><b>' + esc(x.nama) + '</b><br><span class="small">Sudah ditukar pukul ' + fmt(x.claimAt) + '</span></span><span class="t">✔</span></li>';
-      else h += '<li class="w"><span class="e">' + x.emoji + '</span><span class="n"><b>' + esc(x.nama) + '</b><br><span class="small">Tunjukkan ke petugas, lalu ketuk Tukar</span></span><button class="u" data-act="claim" data-k="' + x.k + '">' + (claimArm === x.k ? 'Yakin? Ketuk lagi' : 'Tukar') + '</button></li>';
+      if (x.zonk) h += '<li class="z"><span class="e">' + ico(x) + '</span><span class="n">' + esc(x.nama) + '</span><span class="t">putaran ' + x.k + '</span></li>';
+      else if (x.claimed) h += '<li class="d"><span class="e">' + ico(x) + '</span><span class="n"><b>' + esc(x.nama) + '</b><br><span class="small">Sudah ditukar pukul ' + fmt(x.claimAt) + '</span></span><span class="t">✔</span></li>';
+      else h += '<li class="w"><span class="e">' + ico(x) + '</span><span class="n"><b>' + esc(x.nama) + '</b><br><span class="small">Tunjukkan ke petugas, lalu ketuk Tukar</span></span><button class="u" data-act="claim" data-k="' + x.k + '">' + (claimArm === x.k ? 'Yakin? Ketuk lagi' : 'Tukar') + '</button></li>';
     });
     $('#plist').innerHTML = h || '<li class="z"><span class="n small">Belum ada putaran.</span></li>';
   }
@@ -3186,7 +3190,7 @@ body{overflow-x:hidden}
     var dv = isDev();
     if (spinning || (!dv && tickets() < 1)) return;
     var sp = spins(), k = sp.length + 1, pz = dv ? devPick() : CB.drawPrize(pname(), k);
-    var rec = { k: k, nama: pz.nama, emoji: pz.emoji, zonk: pz.zonk, at: Date.now(), claimed: false };
+    var rec = { k: k, nama: pz.nama, emoji: pz.emoji, ikon: pz.ikon, zonk: pz.zonk, at: Date.now(), claimed: false };
     if (dv) { devStat.n++; devStat.by[pz.nama] = (devStat.by[pz.nama] || 0) + 1; k = -1; rec.k = -1; }
     else { sp.push(rec); sset('cb_spins', sp); }
     spinning = true; pendingK = k; $('#spinres').innerHTML = ''; paintGacha();
@@ -3198,10 +3202,10 @@ body{overflow-x:hidden}
     setTimeout(function () {
       spinning = false; pendingK = 0;
       if (st.screen !== 'gacha' || !$('#spinres')) return;
-      if (dv) { $('#spinres').innerHTML = '<div class="hint center">' + rec.emoji + ' <b>' + esc(rec.nama) + '</b> · mode uji, tidak tercatat</div>'; paintGacha(); return; }
+      if (dv) { $('#spinres').innerHTML = '<div class="hint center">' + ico(rec) + ' <b>' + esc(rec.nama) + '</b> · mode uji, tidak tercatat</div>'; paintGacha(); return; }
       $('#spinres').innerHTML = rec.zonk
-        ? '<div class="hint center">' + rec.emoji + ' <b>' + esc(rec.nama) + '</b>. Temukan ending lain untuk mendapat tiket baru.</div>'
-        : '<div class="prize won"><span class="em">' + rec.emoji + '</span><div><b>Selamat, ' + esc(rec.nama) + '!</b><br><span class="small">Untuk ' + esc(pname()) + '. Tunjukkan layar ini ke petugas, lalu ketuk Tukar di daftar bawah.</span></div></div>';
+        ? '<div class="hint center">' + ico(rec) + ' <b>' + esc(rec.nama) + '</b>. Temukan ending lain untuk mendapat tiket baru.</div>'
+        : '<div class="prize won"><span class="em">' + ico(rec) + '</span><div><b>Selamat, ' + esc(rec.nama) + '!</b><br><span class="small">Untuk ' + esc(pname()) + '. Tunjukkan layar ini ke petugas, lalu ketuk Tukar di daftar bawah.</span></div></div>';
       paintGacha();
     }, dur * 1000 + 150);
   }
