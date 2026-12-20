@@ -18,7 +18,7 @@ body::before{content:"";position:fixed;inset:-24px;z-index:-1;background:linear-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body><div class="grain" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
@@ -2506,10 +2506,8 @@ var qrcode = function() {
 @font-face{font-family:"Fraunces";font-weight:600;font-style:italic;font-display:swap;src:url(fonts/fraunces-latin-600-italic.woff2) format("woff2")}
 @font-face{font-family:"Nunito";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Nunito";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
-:root{--bg:#efe6d0;--card:rgba(250,245,231,.94);--ink:#23403f;--mut:#6a6650;--line:#d3c7a6;--pri:#2f6f6b;--pri2:#1f4f4c;--sun:#d79a2b;--sun-ink:#32200a;--bad:#a8432c;--good:#3d7a3a;--chip:#e9dfc1;--sh:3px 3px 0 rgba(35,64,63,.25);--ln:2px solid rgba(35,64,63,.6);--serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
+:root{--cream:#f4ecd8;--bg:#14262a;--card:rgba(250,245,231,.94);--ink:#23403f;--mut:#6a6650;--line:#d3c7a6;--pri:#2f6f6b;--pri2:#1f4f4c;--sun:#d79a2b;--sun-ink:#32200a;--bad:#a8432c;--good:#3d7a3a;--chip:#e9dfc1;--sh:3px 3px 0 rgba(35,64,63,.25);--ln:2px solid rgba(35,64,63,.6);--serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
 body{font-family:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600}
-body::before{background:linear-gradient(180deg,rgba(239,230,208,.72),rgba(239,230,208,.88)),url(img/ill_hero.jpg) center/cover,linear-gradient(160deg,#cfd9c2,#e9d9a8);filter:blur(12px) saturate(.95)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 h1,h2,.tag,.tx,.ring b,.score,.code,.vd,.q,.rank .sc,.qcard h2,.qrcard h2{font-family:var(--serif)}
 h1,h2{font-weight:800;letter-spacing:-.005em}
 .card,.ev,.m,.ch,.tk,.st3 div,.real,.qrcard{border:var(--ln)!important;box-shadow:var(--sh)}
@@ -2523,7 +2521,6 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
 .ch{border-radius:14px;font-weight:700}
 .ch .lt{font-family:var(--serif);background:var(--sun);color:var(--sun-ink);border:1.5px solid rgba(50,32,10,.5)}
 .cost{border:1.5px solid rgba(50,32,10,.5)}
-.hud{background:linear-gradient(180deg,rgba(239,230,208,.97) 78%,rgba(239,230,208,0))}
 .seg i{background:rgba(35,64,63,.16)}
 .qt{background:rgba(215,154,43,.14);border-left:5px solid var(--sun);border-radius:0 12px 12px 0}
 .qt p{font-family:var(--serif);font-style:italic;font-weight:600;font-size:20px;line-height:1.38}
@@ -2551,6 +2548,49 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
 .board .kick{border:1.5px solid rgba(50,32,10,.55);font-family:var(--serif)}
 .rank li{border-radius:14px}
 .rank .ini{font-family:var(--serif)}
+
+html{background:#101f22}
+body{color:var(--cream)}
+body::before{content:"";position:fixed;inset:-30px;z-index:-2;background:radial-gradient(ellipse at 50% 30%,rgba(16,31,34,.55),rgba(10,20,22,.92) 78%),linear-gradient(rgba(16,31,34,.5),rgba(16,31,34,.68)),url(img/ill_hero.jpg) center/cover,#14262a;filter:blur(14px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27250%27 viewBox=%270 0 240 250%27%3E%0A%3Cg fill=%27none%27 stroke=%27%23f1e6c8%27 stroke-width=%271.7%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%0A%3Cpath d=%27M14 44q9-9 18 0t18 0t18 0t18 0%27/%3E%3Cpath d=%27M30 58q9-8 17 0t17 0t17 0%27/%3E%0A%3Cpath d=%27M176 108q-5-26 6-48M183 108q3-26 15-40M170 108q-11-17-9-36%27/%3E%0A%3Cpath d=%27M44 168l22-17l22 17zM50 168v15h32v-15M52 183v22M80 183v22M46 205h42%27/%3E%0A%3Cpath d=%27M60 168v-6M66 151v-9%27/%3E%0A%3Cpath d=%27M150 236q5-38-2-68M148 170q-20-5-31 10M148 170q18-9 33 3M148 170q-6-18-23-20M148 170q10-16 27-13%27/%3E%0A%3Cpath d=%27M196 196v22M185 207h22M188 199l16 16M204 199l-16 16%27/%3E%0A%3Ccircle cx=%27112%27 cy=%2784%27 r=%275%27/%3E%3Ccircle cx=%27124%27 cy=%2770%27 r=%273%27/%3E%3Ccircle cx=%27104%27 cy=%2762%27 r=%272%27/%3E%0A%3Cpath d=%27M18 120l26-8M20 128l26-8M22 136l26-8%27/%3E%0A%3Cpath d=%27M214 22l4-9l4 9l9 4l-9 4l-4 9l-4-9l-9-4z%27/%3E%0A%3Cpath d=%27M96 222q10-8 20 0t20 0%27/%3E%0A%3C/g%3E%3C/svg%3E");background-size:260px 271px;opacity:.2;filter:blur(.8px)}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{color:var(--cream)}
+.card,.ev,.m,.ch,.tk,.real,.qrcard,.hint,.field,.st3 div,.rank li{color:var(--ink)}
+.card h1,.card h2,.ev h2,.tk h2,.qrcard h2{color:var(--ink)}
+.card{padding:18px 18px 16px}
+.card+.card,.card+.btn{margin-top:14px}
+.lead{color:rgba(244,236,216,.92);font-size:18px;line-height:1.5;margin:18px 4px 16px}
+.small,.foot a{color:rgba(244,236,216,.65)}
+.card .small{color:var(--mut)}
+.q{color:var(--cream);font-family:var(--serif);font-weight:800;font-size:20px;margin:20px 2px 10px}
+.hud{position:sticky;top:0;z-index:5;padding:10px 16px 8px;margin:0 -16px;background:linear-gradient(180deg,rgba(16,31,34,.96) 70%,rgba(16,31,34,0))}
+.seg i{background:rgba(244,236,216,.18)}
+.form label{font-family:var(--serif);font-weight:800;font-size:19px;margin:0 0 10px;color:var(--ink)}
+.field.big{height:68px;text-align:center;font-size:32px;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase}
+.field.big::placeholder{letter-spacing:.34em;opacity:.35}
+.hintline{margin:8px 0 0;font-size:14px;color:var(--mut);text-align:center}
+.form .btn{margin-top:14px}
+.form .err{margin:6px 0 0;text-align:center}
+.btn.ghost{background:transparent;color:var(--pri2);border:2px dashed rgba(35,64,63,.45);box-shadow:none;font-family:"Nunito",sans-serif;font-weight:800;font-size:17px;margin-top:10px}
+.gift{text-align:center;margin:18px 0 4px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:17px;color:var(--sun)}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.story::before{z-index:1}
+.story>*{position:relative;z-index:2}
+.story>.bgv{position:absolute;z-index:0}
+.hero .bgv+.ttl,.hero .ttl{z-index:2}
+.story .pg i{position:relative;overflow:hidden;background:rgba(255,255,255,.3)}
+.story .pg i b{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:var(--sun);display:block}
+.story .pg i.done b{transform:scaleX(1)}
+.story .pg i.now b{animation:fill linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.story .pg i.now b{animation:none;transform:scaleX(1)}}
+#papan .pbg::after{background:linear-gradient(90deg,rgba(14,28,30,.88),rgba(14,28,30,.62) 55%,rgba(14,28,30,.85))}
+.prize,.tk,.ev .bd,.ev .fbx{color:var(--ink)}
+.card .small,.ev .small,.prize .small,.tk .small,.real .small,.hint .small,.tk label,.card label{color:var(--mut)}
+.form label{color:var(--ink)}
+.ring b{color:var(--cream)}
+.ring .tr{stroke:rgba(244,236,216,.2)}
+.ring .fg{stroke:var(--sun)}
 </style>
 <script id="core">
 (function (g) {
@@ -2700,19 +2740,26 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
     return 'Calon Perencana';
   }
 
-  function initToInt(s) { return (s.charCodeAt(0) - 65) * 676 + (s.charCodeAt(1) - 65) * 26 + (s.charCodeAt(2) - 65); }
+  // inisial: 2-4 huruf, A=1..Z=26, kosong=0 (basis 27, 20 bit)
+  function initToInt(s) {
+    var n = 0;
+    for (var i = 0; i < 4; i++) { var c = s.charCodeAt(i); n = n * 27 + (c >= 65 && c <= 90 ? c - 64 : 0); }
+    return n;
+  }
   function intToInit(n) {
-    return String.fromCharCode(65 + Math.floor(n / 676)) + String.fromCharCode(65 + Math.floor(n / 26) % 26) + String.fromCharCode(65 + n % 26);
+    var o = '';
+    for (var i = 0; i < 4; i++) { var d = n % 27; n = Math.floor(n / 27); o = (d ? String.fromCharCode(64 + d) : '') + o; }
+    return o;
   }
   function chk(body) {
     var h = 0x811c9dc5, s = SALT + ':' + body.toString();
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    return h & 0xFFF;
+    return h & 0xFFFF;
   }
   function encode(init, tier, score, nonce) {
     var body = (BigInt(initToInt(init)) << 19n) | (BigInt(tier) << 17n) | (BigInt(score) << 10n) | BigInt(nonce & 1023);
-    var v = (body << 12n) | BigInt(chk(body)), s = '';
-    for (var i = 0; i < 10; i++) { s = ALPHA[Number(v & 31n)] + s; v >>= 5n; }
+    var v = (body << 16n) | BigInt(chk(body)), s = '';
+    for (var i = 0; i < 11; i++) { s = ALPHA[Number(v & 31n)] + s; v >>= 5n; }
     return s.slice(0, 5) + '-' + s.slice(5);
   }
   function normCode(c) {
@@ -2720,18 +2767,17 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
   }
   function decode(code) {
     var c = normCode(code);
-    if (c.length !== 10) return { ok: false };
+    if (c.length !== 11) return { ok: false };
     var v = 0n;
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 11; i++) {
       var k = ALPHA.indexOf(c[i]);
       if (k < 0) return { ok: false };
       v = (v << 5n) | BigInt(k);
     }
-    if ((v >> 46n) !== 0n) return { ok: false };
-    var cs = Number(v & 0xFFFn), body = v >> 12n;
+    var cs = Number(v & 0xFFFFn), body = v >> 16n;
     if (cs !== chk(body)) return { ok: false };
     var ini = Number(body >> 19n), tier = Number((body >> 17n) & 3n), score = Number((body >> 10n) & 127n);
-    if (ini > 17575 || tier > 2 || score > 100 || tierFor(score) !== tier) return { ok: false };
+    if (ini > 531440 || tier > 2 || score > 100 || tierFor(score) !== tier) return { ok: false };
     return { ok: true, init: intToInit(ini), tier: tier, score: score, code: c.slice(0, 5) + '-' + c.slice(5) };
   }
 
@@ -2830,28 +2876,47 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
       '</div></div>';
   }
 
+  function vid(cls) {
+    return '<video class="' + cls + '" muted autoplay loop playsinline preload="metadata" poster="img/ill_hero.jpg" aria-hidden="true"><source src="img/intro.mp4" type="video/mp4"></video>';
+  }
+  var storyTimer = 0;
+  function stopStory() { if (storyTimer) { clearTimeout(storyTimer); storyTimer = 0; } }
+
   function viewIntro() {
     var claim = sget('cb_claim', null);
     var note = claim ? '<div class="hint">Kamu sudah punya kode hadiah dari permainan pertama (skor ' + claim.score + '). Boleh main lagi untuk seru-seruan, hadiah tetap dari kode itu.<button class="btn sec" data-act="showclaim">Lihat kode hadiahku</button></div>' : '';
     app.innerHTML =
-      '<div class="hero"><img src="img/ill_hero.jpg" width="1344" height="768" alt="Ilustrasi kampung rawa tepi sungai saat senja"><div class="ttl"><span class="tag">Cahaya Baru Simulator</span><h1>Bagaimana membangun kota di atas air?</h1></div></div>' +
-      '<p class="lead">Jadi perencana kawasan rawa pasang surut. 5 masalah warga, 1 kas desa, dan hadiah di akhir.</p>' +
-      '<div class="card"><div class="rw"><div><span>🍬</span>Permen</div><div><span>🍫</span>Snack</div><div><span>🎁</span>Mystery Box</div></div>' +
-      '<label for="ini" style="margin-top:0">Inisial kamu (3 huruf)</label>' +
-      '<input id="ini" class="field" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC" value="' + esc(st.ini) + '">' +
+      '<div class="hero"><img src="img/ill_hero.jpg" width="1344" height="768" alt="Ilustrasi kampung rawa tepi sungai saat senja">' + vid('bgv') + '<div class="ttl"><span class="tag">Cahaya Baru Simulator</span><h1>Bagaimana membangun kota di atas air?</h1></div></div>' +
+      '<p class="lead">Jadi perencana kawasan rawa pasang surut. Selesaikan 5 masalah warga, lalu ambil kejutanmu di akhir.</p>' +
+      '<div class="card form"><label for="ini">Tulis inisial namamu</label>' +
+      '<input id="ini" class="field big" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="' + esc(st.ini) + '">' +
+      '<p class="hintline">2 sampai 4 huruf, akan tampil di papan skor.</p>' +
       '<p class="err" id="ierr" role="alert"></p>' +
       '<button class="btn sun" data-act="start">Mulai</button>' +
-      '<p class="small" style="margin:0">Skor makin tinggi, hadiah makin seru. Hadiah dihitung dari permainan pertamamu.</p></div>' +
+      '<button class="btn ghost" data-act="preview">▶ Lihat cuplikan cerita</button></div>' +
+      '<p class="gift">🎁 Ada hadiah kejutan untuk setiap pemain</p>' +
       note + '<div class="foot"><a href="#petugas">Petugas</a></div>';
     var h = new Image(); h.src = 'img/ill_pasang.jpg';
   }
 
+  var STORY_MS = 4200;
   function viewStory() {
-    var s = STORY[st.step], pg = '';
-    for (var i = 0; i < STORY.length; i++) pg += '<i class="' + (i <= st.step ? 'on' : '') + '"></i>';
-    app.innerHTML = '<div class="story" style="background-image:url(img/' + s[0] + '.jpg)"><div style="flex:1"></div><div class="tx">' + esc(s[1]) + '</div>' +
-      '<div class="nav"><div class="pg" aria-hidden="true">' + pg + '</div><button class="btn sun" data-act="story">' + (st.step === STORY.length - 1 ? 'Lanjut' : 'Lanjut') + '</button><button class="skip" data-act="skipstory">Lewati cerita</button></div></div>';
+    stopStory();
+    var s = STORY[st.step], pg = '', last = st.step === STORY.length - 1;
+    for (var i = 0; i < STORY.length; i++) pg += '<i class="' + (i < st.step ? 'done' : (i === st.step ? 'now' : '')) + '"><b' + (i === st.step ? ' style="animation-duration:' + STORY_MS + 'ms"' : '') + '></b></i>';
+    app.innerHTML = '<div class="story" style="background-image:url(img/' + s[0] + '.jpg)">' + (s[0] === 'ill_hero' ? vid('bgv') : '') + '<div style="flex:1"></div><div class="tx">' + esc(s[1]) + '</div>' +
+      '<div class="nav"><div class="pg" aria-hidden="true">' + pg + '</div><button class="btn sun" data-act="story">' + (last ? (st.preview ? 'Selesai' : 'Lanjut') : 'Lanjut') + '</button><button class="skip" data-act="skipstory">' + (st.preview ? 'Tutup cuplikan' : 'Lewati cerita') + '</button></div></div>';
     window.scrollTo(0, 0);
+    storyTimer = setTimeout(function () { if (st.screen === 'story') advanceStory(); }, STORY_MS);
+  }
+  function endStory() {
+    stopStory();
+    if (st.preview) { st.preview = false; st.screen = 'intro'; } else { st.screen = 'how'; }
+    render();
+  }
+  function advanceStory() {
+    st.step++;
+    if (st.step >= STORY.length) { endStory(); } else { render(); }
   }
 
   function viewHow() {
@@ -2942,6 +3007,7 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
   }
 
   function render() {
+    if (st.screen !== 'story') stopStory();
     if (st.screen === 'intro') viewIntro();
     else if (st.screen === 'story') viewStory();
     else if (st.screen === 'how') viewHow();
@@ -2957,14 +3023,16 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
     var act = b.getAttribute('data-act');
     if (act === 'start') {
       var v = ($('#ini').value || '').toUpperCase().replace(/[^A-Z]/g, '');
-      if (v.length !== 3) { $('#ierr').textContent = 'Isi tepat 3 huruf, misalnya inisial namamu.'; return; }
+      if (v.length < 2 || v.length > 4) { $('#ierr').textContent = 'Isi 2 sampai 4 huruf, misalnya inisial namamu.'; return; }
       st.ini = v; st.step = 0;
       if (sget('cb_seen', false)) { st.screen = 'how'; } else { st.screen = 'story'; }
       render();
+    } else if (act === 'preview') {
+      st.preview = true; st.step = 0; st.screen = 'story'; render();
     } else if (act === 'story') {
-      st.step++; if (st.step >= STORY.length) { st.screen = 'how'; } render();
+      advanceStory();
     } else if (act === 'skipstory') {
-      st.screen = 'how'; render();
+      endStory();
     } else if (act === 'begin') {
       sset('cb_seen', true); startRun();
     } else if (act === 'pick') {
@@ -3056,7 +3124,7 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
     staffEl.innerHTML = '<div class="wrap" style="padding:0"><div class="row"><div class="brand"><span class="dot"></span>Panel petugas</div><a href="#papan">Papan skor</a></div>' +
       (storeOK ? '' : '<div class="hint">Peringatan: penyimpanan browser tidak aktif. Riwayat tukar bisa hilang. Pakai satu tab biasa, bukan mode privat.</div>') +
       '<div class="card"><h2>Tukar hadiah</h2><label for="kode">Kode dari layar pemain</label>' +
-      '<input id="kode" class="field" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX">' +
+      '<input id="kode" class="field" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXXX">' +
       '<button class="btn" data-s="check">Periksa kode</button><div id="cres" aria-live="polite"></div></div>' +
       '<div class="card"><h2>Stok hadiah</h2>' + rows + '<p class="small">Kalau stok satu tingkat habis, panel otomatis menyarankan hadiah di bawahnya.</p></div>' +
       '<div class="card"><h2>Riwayat tukar (' + hist.length + ')</h2><ul class="hist">' + hl + '</ul></div>' +
@@ -3107,7 +3175,7 @@ h1,h2{font-weight:800;letter-spacing:-.005em}
         delete u2[code]; sset('cb_used', u2); staffMain(); toast('Dibatalkan');
       });
     } else if (a === 'sample') {
-      var o = $('#sampleOut'); o.hidden = false; o.textContent = CB.encode('TST', 2, 90, rand10());
+      var o = $('#sampleOut'); o.hidden = false; o.textContent = CB.encode('TEST', 2, 90, rand10());
     } else if (a === 'backup') {
       copyText(JSON.stringify({ used: used(), stock: stock() }));
     } else if (a === 'restore') {
