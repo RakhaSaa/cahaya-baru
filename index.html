@@ -3135,7 +3135,7 @@ body{overflow-x:hidden}
   }
 
   /* ---------------- PUTAR HADIAH ---------------- */
-  var spinning = false, claimArm = 0;
+  var spinning = false, pendingK = 0, claimArm = 0;
   function itemHtml(x) { return '<div class="it"><span>' + x.emoji + '</span><small>' + esc(x.nama) + '</small></div>'; }
   function buildStrip(win) {
     var list = CB.hadiahList(), h = '', i, N = 40, W = 32;
@@ -3161,7 +3161,7 @@ body{overflow-x:hidden}
     b.textContent = spinning ? 'Memutar...' : (tk > 0 ? 'Putar (pakai 1 tiket)' : 'Tiket habis, temukan ending baru');
     var sp = spins().slice().reverse(), h = '';
     sp.forEach(function (x) {
-      if (spinning && x === spins()[spins().length - 1]) return;
+      if (spinning && x.k === pendingK) return;
       if (x.zonk) h += '<li class="z"><span class="e">' + x.emoji + '</span><span class="n">' + esc(x.nama) + '</span><span class="t">putaran ' + x.k + '</span></li>';
       else if (x.claimed) h += '<li class="d"><span class="e">' + x.emoji + '</span><span class="n"><b>' + esc(x.nama) + '</b><br><span class="small">Sudah ditukar pukul ' + fmt(x.claimAt) + '</span></span><span class="t">✔</span></li>';
       else h += '<li class="w"><span class="e">' + x.emoji + '</span><span class="n"><b>' + esc(x.nama) + '</b><br><span class="small">Tunjukkan ke petugas, lalu ketuk Tukar</span></span><button class="u" data-act="claim" data-k="' + x.k + '">' + (claimArm === x.k ? 'Yakin? Ketuk lagi' : 'Tukar') + '</button></li>';
@@ -3173,14 +3173,14 @@ body{overflow-x:hidden}
     var sp = spins(), k = sp.length + 1, pz = CB.drawPrize(pname(), k);
     var rec = { k: k, nama: pz.nama, emoji: pz.emoji, zonk: pz.zonk, at: Date.now(), claimed: false };
     sp.push(rec); sset('cb_spins', sp);
-    spinning = true; $('#spinres').innerHTML = ''; paintGacha();
+    spinning = true; pendingK = k; $('#spinres').innerHTML = ''; paintGacha();
     var W = buildStrip(pz), reel = $('#reel'), strip = $('#strip');
     var x = W * 100 + 54 - reel.clientWidth / 2 + (Math.random() - .5) * 28;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 0.01 : 3.8;
     strip.style.transition = 'transform ' + dur + 's cubic-bezier(.1,.75,.12,1)';
     strip.style.transform = 'translateX(' + (-x).toFixed(1) + 'px)';
     setTimeout(function () {
-      spinning = false;
+      spinning = false; pendingK = 0;
       if (st.screen !== 'gacha' || !$('#spinres')) return;
       $('#spinres').innerHTML = rec.zonk
         ? '<div class="hint center">' + rec.emoji + ' <b>' + esc(rec.nama) + '</b>. Temukan ending lain untuk mendapat tiket baru.</div>'
@@ -3197,7 +3197,7 @@ body{overflow-x:hidden}
 
   function render() {
     if (st.screen !== 'story') { stopStory(); stopFilm(); }
-    if (st.screen !== 'gacha') spinning = false;
+    if (st.screen !== 'gacha') { spinning = false; pendingK = 0; }
     if (st.screen === 'intro') viewIntro();
     else if (st.screen === 'story') viewStory();
     else if (st.screen === 'how') viewHow();
