@@ -2596,12 +2596,21 @@ h1,h2{color:var(--cream)}
 @media (min-width:1000px){.toplay{opacity:.45;font-size:13px;padding:6px 12px}}
 @media (max-width:760px){.pgrid{padding:64px 18px 30px;align-items:start}.rank li{grid-template-columns:34px 1fr auto 46px 30px;padding:8px 12px}}
 #papan{overflow:visible}
+.film{background:#0d1c1e}
+.film .bgv{object-position:center}
+.film .snd{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:var(--ln);background:rgba(20,38,42,.6);backdrop-filter:blur(6px);color:#fff;font-size:20px;cursor:pointer}
+.film .sub{position:relative;z-index:2;margin:0 18px 6px;padding:12px 16px;text-align:center;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.35;color:#fff;background:rgba(14,28,30,.55);backdrop-filter:blur(6px);border-radius:14px;min-height:3.1em;display:flex;align-items:center;justify-content:center;transition:opacity .25s;opacity:0;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.film .pg i b{transition:none}
+@media (min-width:700px){.story,.hero{max-width:520px;margin-left:auto;margin-right:auto}}
+.save{margin:8px 0 0;font-weight:800;color:#6a4a0c;font-size:15px}
+.cost{white-space:nowrap}
+.m b.rpv{font-size:17px;white-space:nowrap;letter-spacing:-.01em;line-height:1.5}
 </style>
 <script id="core">
 (function (g) {
   var SALT = 'cahayabaru-c1-2026';
   var ALPHA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  var T1 = 60, T2 = 80;
+  var T1 = 70, T2 = 82;
 
   var ASPEK = {
     air: { n: 'Air minum', e: '🚰' },
@@ -2725,13 +2734,23 @@ h1,h2{color:var(--cream)}
     run.picks.push({ a: ev.a, jenis: c.jenis, idx: idx });
     return c;
   }
-  function epilog(r) {
+  function epilog(r, dana) {
+    var e;
     if (r <= 1) return { k: 'aman', h: 4, p: 4, judul: 'Pasang besar datang, kawasanmu tetap kering', t: 'Air naik hampir setinggi tanggul, tapi saluran, pintu klep, dan pompa bekerja. Warga tidur nyenyak malam ini.' };
-    if (r <= 4) return { k: 'sebagian', h: -6, p: -6, judul: 'Pasang besar datang, beberapa titik tergenang', t: 'Sebagian solusimu belum tuntas, jadi ada jalan dan halaman yang kebanjiran. Warga mulai bertanya-tanya.' };
-    return { k: 'parah', h: -14, p: -14, judul: 'Pasang besar datang, banyak titik tergenang parah', t: 'Terlalu banyak jalan pintas. Genangan, sampah hanyut, dan air keruh datang bersamaan. Warga kecewa.' };
+    if (r <= 4) e = { k: 'sebagian', h: -6, p: -6, judul: 'Pasang besar datang, beberapa titik tergenang', t: 'Sebagian solusimu belum tuntas, jadi ada jalan dan halaman yang kebanjiran. Warga mulai bertanya-tanya.' };
+    else e = { k: 'parah', h: -14, p: -14, judul: 'Pasang besar datang, banyak titik tergenang parah', t: 'Terlalu banyak jalan pintas. Genangan, sampah hanyut, dan air keruh datang bersamaan. Warga kecewa.' };
+    // sisa kas = dana darurat: makin besar, makin kecil kerusakan
+    var cut = 0.6 * Math.min(Math.max(dana || 0, 0), 30) / 30;
+    if (cut >= 0.12) {
+      e.h = Math.round(e.h * (1 - cut)); e.p = Math.round(e.p * (1 - cut)); e.cad = true;
+      e.t += ' Untung masih ada kas Rp ' + Math.max(dana, 0) + ' juta untuk perbaikan darurat, jadi kerusakannya lebih kecil.';
+    } else {
+      e.t += ' Kas desa sudah menipis, jadi tidak ada dana untuk memperbaikinya cepat.';
+    }
+    return e;
   }
   function finalize(run) {
-    var ep = epilog(run.risiko);
+    var ep = epilog(run.risiko, run.dana);
     var h = clamp(run.hidup + ep.h, 0, 100), p = clamp(run.puas + ep.p, 0, 100);
     var d = Math.min(Math.max(run.dana, 0), 20) / 20;
     var raw = h * 0.55 + p * 0.30 + d * 10;
@@ -2739,9 +2758,9 @@ h1,h2{color:var(--cream)}
     return { ep: ep, hidup: h, puas: p, score: score, tier: tierFor(score) };
   }
   function titleFor(s) {
-    if (s >= 80) return 'Arsitek Kota Rawa';
-    if (s >= 65) return 'Perencana Andal';
-    if (s >= 50) return 'Perencana Berkembang';
+    if (s >= 82) return 'Arsitek Kota Rawa';
+    if (s >= 70) return 'Perencana Andal';
+    if (s >= 55) return 'Perencana Berkembang';
     return 'Calon Perencana';
   }
 
@@ -2870,12 +2889,13 @@ h1,h2{color:var(--cream)}
   }
   function snap() { return { screen: st.screen, ini: st.ini, run: slim(), res: st.res, last: st.last, step: st.step }; }
 
+  function rp(n) { return 'Rp ' + n + ' jt'; }
   function hud() {
     var r = st.run, c = function (x) { return Math.max(0, Math.min(100, x)); };
     var done = r.i + (st.screen === 'fb' || st.screen === 'epi' ? 1 : 0), seg = '';
     for (var i = 0; i < 5; i++) seg += '<i class="' + (i < done ? 'on' : (i === r.i && st.screen === 'play' ? 'now' : '')) + '"></i>';
     return '<div class="hud"><div class="seg" aria-hidden="true">' + seg + '</div><div class="meters">' +
-      '<div class="m' + (r.dana < 30 ? ' dn' : '') + '"><span>💰 Kas Desa</span><b>' + Math.max(0, r.dana) + '</b><div class="bar"><i style="width:' + c(r.dana) + '%"></i></div></div>' +
+      '<div class="m' + (r.dana < 30 ? ' dn' : '') + '"><span>💰 Kas Desa</span><b class="rpv">' + rp(Math.max(0, r.dana)) + '</b><div class="bar"><i style="width:' + c(r.dana) + '%"></i></div></div>' +
       '<div class="m"><span>🏠 Kenyamanan</span><b>' + c(Math.round(r.hidup)) + '</b><div class="bar"><i style="width:' + c(r.hidup) + '%"></i></div></div>' +
       '<div class="m"><span>😊 Warga Senang</span><b>' + c(Math.round(r.puas)) + '</b><div class="bar"><i style="width:' + c(r.puas) + '%"></i></div></div>' +
       '</div></div>';
@@ -2905,8 +2925,51 @@ h1,h2{color:var(--cream)}
   }
 
   var STORY_MS = 4200;
+  /* Film cerita (vertikal 9:16): video + narasi + subtitle. Waktu dari video.
+     SCENES = detik awal tiap adegan (terakhir = durasi). CUES = [mulai, selesai, teks]. */
+  var FILM = { src: 'img/story.mp4', poster: 'img/story_poster.jpg', scenes: [0, 6, 14, 20], ok: true,
+    cues: [[0.4, 5.6, 'Di Barito Kuala, tanahnya cuma 20 sampai 30 cm di atas air.'],
+           [6.3, 9.6, 'Sebentar lagi, banyak keluarga pindah ke sini.'],
+           [9.8, 13.8, 'Mereka butuh air bersih, jalan yang kering, dan udara yang sehat.'],
+           [14.3, 16, 'Kamu perencananya.'],
+           [16.1, 18.6, 'Ada lima masalah, dan kas desa terbatas.'],
+           [18.7, 20, 'Pilih solusi yang paling pas.']] };
+  var filmRaf = 0, filmEl = null;
+  function stopFilm() {
+    if (filmRaf) { cancelAnimationFrame(filmRaf); filmRaf = 0; }
+    if (filmEl) { try { filmEl.pause(); } catch (e) {} filmEl = null; }
+  }
+  function sceneOf(t) { var i = 0; for (var k = 0; k < FILM.scenes.length - 1; k++) if (t >= FILM.scenes[k]) i = k; return i; }
+  function viewFilm() {
+    var pg = '';
+    for (var i = 0; i < FILM.scenes.length - 1; i++) pg += '<i><b></b></i>';
+    var muted = !!sget('cb_mute', false);
+    app.innerHTML = '<div class="story film"><video id="sv" class="bgv" playsinline webkit-playsinline preload="auto" poster="' + FILM.poster + '" src="' + FILM.src + '"' + (muted ? ' muted' : '') + '></video>' +
+      '<button class="snd" data-act="snd" aria-label="Suara">' + (muted ? '🔇' : '🔊') + '</button><div style="flex:1"></div>' +
+      '<div class="sub" id="sub" aria-live="polite"></div>' +
+      '<div class="nav"><div class="pg" id="fpg" aria-hidden="true">' + pg + '</div><button class="btn sun" data-act="fnext">' + (st.preview ? 'Lanjut' : 'Lanjut') + '</button><button class="skip" data-act="skipstory">' + (st.preview ? 'Tutup cuplikan' : 'Lewati cerita') + '</button></div></div>';
+    window.scrollTo(0, 0);
+    var v = $('#sv'), sub = $('#sub'), segs = document.querySelectorAll('#fpg i b'), last = '';
+    filmEl = v;
+    v.addEventListener('error', function () { FILM.ok = false; if (st.screen === 'story') render(); });
+    v.addEventListener('ended', function () { setTimeout(function () { if (st.screen === 'story' && filmEl === v) endStory(); }, 700); });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.muted = true; var sn = $('.snd'); if (sn) sn.textContent = '🔇'; v.play().catch(function () {}); });
+    (function tick() {
+      var t = v.currentTime || 0, txt = '';
+      for (var c = 0; c < FILM.cues.length; c++) if (t >= FILM.cues[c][0] && t < FILM.cues[c][1]) { txt = FILM.cues[c][2]; break; }
+      if (txt !== last) { last = txt; sub.textContent = txt; sub.style.opacity = txt ? 1 : 0; }
+      for (var k = 0; k < segs.length; k++) {
+        var a = FILM.scenes[k], b = FILM.scenes[k + 1];
+        segs[k].style.transform = 'scaleX(' + Math.max(0, Math.min(1, (t - a) / (b - a))) + ')';
+      }
+      filmRaf = requestAnimationFrame(tick);
+    })();
+  }
+
   function viewStory() {
-    stopStory();
+    stopStory(); stopFilm();
+    if (FILM.ok) { viewFilm(); return; }
     var s = STORY[st.step], pg = '', last = st.step === STORY.length - 1;
     for (var i = 0; i < STORY.length; i++) pg += '<i class="' + (i < st.step ? 'done' : (i === st.step ? 'now' : '')) + '"><b' + (i === st.step ? ' style="animation-duration:' + STORY_MS + 'ms"' : '') + '></b></i>';
     app.innerHTML = '<div class="story" style="background-image:url(img/' + s[0] + '.jpg)">' + (s[0] === 'ill_hero' ? vid('bgv') : '') + '<div style="flex:1"></div><div class="tx">' + esc(s[1]) + '</div>' +
@@ -2915,7 +2978,7 @@ h1,h2{color:var(--cream)}
     storyTimer = setTimeout(function () { if (st.screen === 'story') advanceStory(); }, STORY_MS);
   }
   function endStory() {
-    stopStory();
+    stopStory(); stopFilm();
     if (st.preview) { st.preview = false; st.screen = 'intro'; } else { st.screen = 'how'; }
     render();
   }
@@ -2927,8 +2990,9 @@ h1,h2{color:var(--cream)}
   function viewHow() {
     app.innerHTML = '<div style="padding-top:18px"><span class="tag">Cara main</span><h1 style="margin-top:8px">Perhatikan tiga angka ini</h1>' +
       '<div class="card" style="margin-top:4px">' +
-      '<div class="how"><div class="ic">💰</div><div><b>Kas Desa</b><span>Uang yang tersisa. Tiap solusi ada biayanya, dan yang paling pas biasanya lebih mahal. Kalau kas kurang, solusi itu tidak bisa dipilih.</span></div></div>' +
-      '<div class="how"><div class="ic">🏠</div><div><b>Kenyamanan</b><span>Seberapa nyaman warga hidup di kawasan ini: air, sanitasi, jalan, udara.</span></div></div>' +
+      '<div class="how"><div class="ic">💰</div><div><b>Kas Desa: Rp 100 juta</b><span>Seluruh anggaran untuk 5 masalah. Solusi yang paling pas biasanya mahal, yang murah sering belum tuntas. Total solusi terbaik lebih besar dari kasmu, jadi kamu harus memilih mana yang diutamakan.</span></div></div>' +
+      '<div class="how"><div class="ic">🛟</div><div><b>Sisa kas itu berguna</b><span>Uang yang tidak terpakai jadi dana darurat saat pasang besar di akhir. Makin besar sisanya, makin kecil kerusakannya, dan skormu naik sedikit.</span></div></div>' +
+      '<div class="how"><div class="ic">🏠</div><div><b>Kenyamanan</b><span>Seberapa nyaman warga hidup di kawasan ini: air, sanitasi, jalan, udara. Skala 0 sampai 100.</span></div></div>' +
       '<div class="how"><div class="ic">😊</div><div><b>Warga Senang</b><span>Seberapa puas warga dengan keputusanmu.</span></div></div>' +
       '<div class="how"><div class="ic">🌊</div><div><b>Rawan Banjir</b><span>Tersembunyi. Solusi asal-asalan menambahnya, dan di akhir ada pasang besar yang mengujinya.</span></div></div></div>' +
       '<p class="small" style="margin:0 2px 8px">Skor akhir dari Kenyamanan, Warga Senang, dan sedikit bonus kas yang tersisa.</p>' +
@@ -2940,7 +3004,7 @@ h1,h2{color:var(--cream)}
     var r = st.run, rd = r.rounds[r.i], ev = rd.ev, a = CB.ASPEK[ev.a], L = ['A', 'B', 'C'];
     var ch = rd.ord.map(function (idx, pos) {
       var c = ev.pilihan[idx], ok = r.dana >= c.biaya;
-      return '<button class="ch" data-act="pick" data-i="' + pos + '"' + (ok ? '' : ' disabled') + '><span class="lt">' + L[pos] + '</span><span class="tx">' + esc(c.t) + '</span><span class="cost"><small>' + (ok ? 'BIAYA' : 'KAS') + '</small>' + (ok ? c.biaya : 'kurang') + '</span></button>';
+      return '<button class="ch" data-act="pick" data-i="' + pos + '"' + (ok ? '' : ' disabled') + '><span class="lt">' + L[pos] + '</span><span class="tx">' + esc(c.t) + '</span><span class="cost"><small>' + (ok ? 'BIAYA' : 'KAS') + '</small>' + (ok ? (c.biaya ? 'Rp ' + c.biaya + ' jt' : 'Gratis') : 'kurang') + '</span></button>';
     }).join('');
     app.innerHTML = hud() +
       '<article class="ev">' + art(ev.id, '', a.e + ' ' + a.n + ' · Masalah ' + (r.i + 1) + ' dari 5') +
@@ -2960,7 +3024,7 @@ h1,h2{color:var(--cream)}
     var r = st.run, ev = r.rounds[st.last.i].ev, c = ev.pilihan[st.last.idx];
     var best = ev.pilihan.filter(function (x) { return x.jenis === 'tepat'; })[0];
     var vt = { tepat: ['✅', 'Tepat sasaran!'], sebagian: ['🟡', 'Lumayan, tapi belum tuntas'], keliru: ['⚠️', 'Kurang pas'] }[c.jenis];
-    var d = '<span class="delta down">Kas −' + c.biaya + '</span>' + dchip(c.hidup, 'Kenyamanan') + dchip(c.puas, 'Warga Senang') +
+    var d = (c.biaya ? '<span class="delta down">Kas −' + rp(c.biaya) + '</span>' : '<span class="delta">Kas tetap</span>') + dchip(c.hidup, 'Kenyamanan') + dchip(c.puas, 'Warga Senang') +
       (c.risiko ? '<span class="delta down">Rawan banjir +' + c.risiko + '</span>' : '');
     var last = st.last.i >= 4, rl = REAL[ev.id];
     app.innerHTML = hud() +
@@ -2968,7 +3032,8 @@ h1,h2{color:var(--cream)}
       '<div class="vd ' + c.jenis + '"><span>' + vt[0] + '</span>' + vt[1] + '</div>' +
       '<div class="bd"><p class="pick">Kamu memilih: ' + esc(c.t) + '</p><div>' + d + '</div>' +
       '<p class="why">' + esc(c.kenapa) + '</p>' +
-      (c.jenis !== 'tepat' ? '<div class="hint"><b>Yang paling pas:</b> ' + esc(best.t) + '</div>' : '') +
+      (c.biaya < best.biaya ? '<p class="save">💰 Kamu menghemat ' + rp(best.biaya - c.biaya) + ' dibanding solusi yang paling pas.</p>' : '') +
+      (c.jenis !== 'tepat' ? '<div class="hint"><b>Yang paling pas</b> (' + rp(best.biaya) + '): ' + esc(best.t) + '</div>' : '') +
       '<div class="real"><img src="img/' + rl[0] + '.jpg" width="960" height="540" alt="Render 3D desain: ' + esc(rl[1]) + '"><span><b>Begini rancangan kami</b>' + esc(rl[1]) + '</span></div>' +
       '</div></article>' +
       '<button class="btn" data-act="next">' + (last ? 'Hadapi pasang besar 🌊' : 'Masalah berikutnya') + '</button>';
@@ -2976,7 +3041,7 @@ h1,h2{color:var(--cream)}
   }
 
   function viewEpi() {
-    var ep = CB.epilog(st.run.risiko), cls = ep.k === 'aman' ? 'tepat' : ep.k === 'sebagian' ? 'sebagian' : 'keliru';
+    var ep = CB.epilog(st.run.risiko, st.run.dana), cls = ep.k === 'aman' ? 'tepat' : ep.k === 'sebagian' ? 'sebagian' : 'keliru';
     app.innerHTML = hud() +
       '<article class="ev"><div class="ph" data-emo="🌊"><img src="img/ill_pasang.jpg" width="1344" height="768" alt="Ilustrasi air pasang naik di malam hari"><span class="asp">🌊 Ujian terakhir</span></div>' +
       '<div class="vd ' + cls + '"><span>' + (ep.k === 'aman' ? '🛡️' : '🌊') + '</span>' + esc(ep.judul) + '</div>' +
@@ -2991,7 +3056,7 @@ h1,h2{color:var(--cream)}
       var ic = { tepat: '✅', sebagian: '🟡', keliru: '⚠️' }[p.jenis];
       return '<li><span>' + ic + '</span><span><b>' + CB.ASPEK[p.a].n + '</b>: ' + { tepat: 'solusi tepat', sebagian: 'solusi sebagian', keliru: 'kurang pas' }[p.jenis] + '</span></li>';
     }).join('') : '';
-    var st3 = r && res.hidup !== undefined ? '<div class="st3"><div><b>' + Math.round(res.hidup) + '</b>Kenyamanan</div><div><b>' + Math.round(res.puas) + '</b>Warga Senang</div><div><b>' + Math.max(0, r.dana) + '</b>Sisa Kas</div></div>' : '';
+    var st3 = r && res.hidup !== undefined ? '<div class="st3"><div><b>' + Math.round(res.hidup) + '</b>Kenyamanan</div><div><b>' + Math.round(res.puas) + '</b>Warga Senang</div><div><b>' + rp(Math.max(0, r.dana)) + '</b>Sisa Kas</div></div>' : '';
     var codeBox;
     if (res.code) {
       codeBox = '<div class="prize"><span class="em">' + tier.e + '</span><div><b>Hadiahmu: ' + tier.n + '</b><br><span class="small">Tunjukkan layar ini ke petugas booth</span></div></div>' +
@@ -3012,7 +3077,7 @@ h1,h2{color:var(--cream)}
   }
 
   function render() {
-    if (st.screen !== 'story') stopStory();
+    if (st.screen !== 'story') { stopStory(); stopFilm(); }
     if (st.screen === 'intro') viewIntro();
     else if (st.screen === 'story') viewStory();
     else if (st.screen === 'how') viewHow();
@@ -3034,6 +3099,14 @@ h1,h2{color:var(--cream)}
       render();
     } else if (act === 'preview') {
       st.preview = true; st.step = 0; st.screen = 'story'; render();
+    } else if (act === 'fnext') {
+      var vv = filmEl; if (!vv) return;
+      var sc = sceneOf(vv.currentTime || 0);
+      if (sc >= FILM.scenes.length - 2) { endStory(); } else { vv.currentTime = FILM.scenes[sc + 1]; }
+    } else if (act === 'snd') {
+      var m = !sget('cb_mute', false); sset('cb_mute', m);
+      if (filmEl) { filmEl.muted = m; if (!m) filmEl.play().catch(function () {}); }
+      b.textContent = m ? '🔇' : '🔊';
     } else if (act === 'story') {
       advanceStory();
     } else if (act === 'skipstory') {
