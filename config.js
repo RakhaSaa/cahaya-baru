@@ -8,9 +8,9 @@
    zonk   = true berarti tidak ada hadiah ("Kurang beruntung").
    ikon   = gambar hadiah (folder img/hadiah). Kosongkan untuk memakai emoji.
 
-   Isi sekarang: 35 + 35 + 15 + 15 = 100, jadi:
-     Beng-Beng 35% | Superstar 35% | Misterius 15% | Kurang beruntung 15%
-     Peluang dapat hadiah = 85%
+   Isi sekarang: 20 + 20 + 10 + 50 = 100, jadi:
+     Beng-Beng 20% | Superstar 20% | Misterius 10% | Kurang beruntung 50%
+     Peluang dapat hadiah = 50%
 
    Aturan lain:
    - Setiap ending BARU yang ditemukan pemain memberi 1 tiket putar.
@@ -21,9 +21,9 @@
    ===================================================================== */
 window.CB_CONFIG = {
   hadiah: [
-    { nama: 'Beng-Beng',        emoji: '🍫', ikon: 'img/hadiah/bengbeng_ikon.png',  bobot: 35 },
-    { nama: 'Superstar',        emoji: '⭐', ikon: 'img/hadiah/superstar_ikon.png', bobot: 35 },
-    { nama: 'Misterius',        emoji: '❓', ikon: 'img/hadiah/misterius_ikon.png', bobot: 15 },
-    { nama: 'Kurang beruntung', emoji: '😅', ikon: 'img/hadiah/zonk_ikon.png',      bobot: 15, zonk: true }
+    { nama: 'Beng-Beng',        emoji: '🍫', ikon: 'img/hadiah/bengbeng_ikon.png',  bobot: 20 },
+    { nama: 'Superstar',        emoji: '⭐', ikon: 'img/hadiah/superstar_ikon.png', bobot: 20 },
+    { nama: 'Misterius',        emoji: '❓', ikon: 'img/hadiah/misterius_ikon.png', bobot: 10 },
+    { nama: 'Kurang beruntung', emoji: '😅', ikon: 'img/hadiah/zonk_ikon.png',      bobot: 50, zonk: true }
   ]
 };
