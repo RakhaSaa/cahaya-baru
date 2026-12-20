@@ -2617,6 +2617,7 @@ body{overflow-x:hidden}
 .plist li.z{opacity:.6}
 .plist .u{border:0;background:var(--sun);color:var(--sun-ink);border-radius:10px;padding:9px 14px;font:800 14px var(--serif);cursor:pointer}
 </style>
+<style>.devbox{border:2px dashed var(--sun)}.devbtns{display:flex;gap:8px;flex-wrap:wrap}.devbtns .btn{flex:1;min-width:140px;margin:0}</style>
 <script src="config.js"></script>
 <script id="core">
 (function (g) {
@@ -2948,6 +2949,18 @@ body{overflow-x:hidden}
   /* ---------------- PEMAIN, TIKET, HADIAH ---------------- */
   function pname() { var n = sget('cb_name', ''); return typeof n === 'string' ? n : ''; }
   function spins() { var s = sget('cb_spins', []); return Object.prototype.toString.call(s) === '[object Array]' ? s : []; }
+  function isDev() { return sget('cb_dev', false) === true; }
+  var devStat = { n: 0, by: {} };
+  function devPick() {
+    var l = CB.hadiahList(), t = 0, r, i; l.forEach(function (x) { t += x.bobot; }); r = Math.random() * t;
+    for (i = 0; i < l.length; i++) { r -= l[i].bobot; if (r < 0) return l[i]; } return l[l.length - 1];
+  }
+  function devSummary() {
+    if (!devStat.n) return 'Belum ada putaran uji.';
+    var P = CB.peluang(), win = 0, parts = [];
+    CB.hadiahList().forEach(function (x) { var c = devStat.by[x.nama] || 0; if (!x.zonk) win += c; parts.push(esc(x.nama) + ': ' + c + ' (' + Math.round(c / devStat.n * 100) + '%)'); });
+    return '<b>' + devStat.n + ' putaran uji</b> · menang ' + Math.round(win / devStat.n * 100) + '% (target config ' + Math.round(P.menang * 100) + '%)<br>' + parts.join(' · ');
+  }
   function tickets() { return Math.max(0, foundEnds().length - spins().length); }
   function unclaimed() { return spins().filter(function (x) { return !x.zonk && !x.claimed; }).length; }
   var resetArmed = false;
@@ -2958,7 +2971,7 @@ body{overflow-x:hidden}
       form = '<div class="card form"><div class="who">Halo, <b>' + esc(nm) + '</b></div>' +
         '<p class="small" style="margin:4px 0 0">Koleksi ending ' + endDots('') + ' <b>' + foundEnds().length + '/6</b> · Tiket putar <b>' + tk + '</b></p>' +
         '<button class="btn sun" data-act="start">' + (foundEnds().length ? 'Main lagi, temukan ending baru' : 'Mulai simulasi') + '</button>' +
-        ((tk > 0 || uc > 0 || spins().length) ? '<button class="btn sec" data-act="gacha">🎟️ Tiket dan hadiahku' + (uc ? ' (' + uc + ' belum ditukar)' : '') + '</button>' : '') +
+        ((isDev() || tk > 0 || uc > 0 || spins().length) ? '<button class="btn sec" data-act="gacha">🎟️ Tiket dan hadiahku' + (uc ? ' (' + uc + ' belum ditukar)' : '') + '</button>' : '') +
         '<button class="btn ghost" data-act="preview">▶ Lihat cuplikan cerita</button>' +
         '<p class="center" style="margin:10px 0 0"><a href="#" class="small" data-act="resetplayer">Bukan kamu? Ganti pemain</a></p></div>';
     } else {
@@ -2967,7 +2980,7 @@ body{overflow-x:hidden}
         '<p class="hintline">2 sampai 12 huruf atau angka. Hadiahmu dicatat atas nama ini dan tidak bisa diganti selama bermain.</p>' +
         '<p class="err" id="ierr" role="alert"></p>' +
         '<button class="btn sun" data-act="start">Mulai simulasi</button>' +
-        '<button class="btn ghost" data-act="preview">▶ Lihat cuplikan cerita</button></div>';
+        '<button class="btn ghost" data-act="preview">▶ Lihat cuplikan cerita</button>' + (isDev() ? '<button class="btn sec" data-act="gacha">🎰 Uji putar hadiah (mode uji)</button>' : '') + '</div>';
     }
     app.innerHTML =
       '<div class="hero"><img src="img/ill_hero.jpg" width="1344" height="768" alt="Ilustrasi kampung rawa tepi sungai saat senja">' + vid('bgv') + '<div class="ttl"><span class="tag">Cahaya Baru Simulator</span><h1>Merencanakan Kawasan Rawa Pasang Surut</h1></div></div>' +
@@ -3123,7 +3136,7 @@ body{overflow-x:hidden}
       return '<li class="' + (on ? 'on' : '') + (k === res.end ? ' cur' : '') + '"><span>' + (on ? CB.ENDINGS[k].ico : '🔒') + '</span><span>' + (on ? esc(CB.ENDINGS[k].n) : 'Belum ditemukan') + '</span></li>';
     }).join('');
     var tkCard = '<div class="card tkcard"><div class="tkrow"><span class="tkn">🎟️ ' + tk + '</span><div><b>Tiket putar</b><br><span class="small">' + (res.fresh ? 'Kamu mendapat +1 tiket dari ending baru ini.' : 'Ending ini sudah pernah kamu temukan, jadi tidak ada tiket baru.') + '</span></div></div>' +
-      (tk > 0 ? '<button class="btn sun" data-act="gacha">Gunakan tiketmu: putar hadiah</button>' : '<p class="small" style="margin:8px 0 0">Temukan ending yang belum pernah kamu dapat untuk mendapat tiket.</p>' + (unclaimed() ? '<button class="btn sec" data-act="gacha">Lihat hadiahku</button>' : '')) + '</div>';
+      (tk > 0 ? '<button class="btn sun" data-act="gacha">Gunakan tiketmu: putar hadiah</button>' + (isDev() ? '<button class="btn sec" data-act="gacha">🎰 Uji putar (mode uji)</button>' : '') : '<p class="small" style="margin:8px 0 0">Temukan ending yang belum pernah kamu dapat untuk mendapat tiket.</p>' + (isDev() ? '<button class="btn sec" data-act="gacha">🎰 Uji putar (mode uji)</button>' : '') + (unclaimed() ? '<button class="btn sec" data-act="gacha">Lihat hadiahku</button>' : '')) + '</div>';
     app.innerHTML = '<div class="center" style="padding-top:18px"><span class="tag">Hasil perencanaanmu · ' + esc(pname() || st.ini) + '</span>' +
       '<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="fg" id="ringfg" cx="60" cy="60" r="52" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/></svg><b>' + res.score + '</b></div>' +
       '<h1 style="margin-top:6px">' + CB.titleFor(res.score) + '</h1>' + (res.end ? '<p class="small endl" style="color:rgba(244,236,216,.85)">Ending: <b>' + esc(CB.ENDINGS[res.end].n) + '</b></p>' : '') + '</div>' + st3 +
@@ -3144,10 +3157,11 @@ body{overflow-x:hidden}
     return W;
   }
   function viewGacha() {
-    app.innerHTML = '<div class="center" style="padding-top:18px"><span class="tag">Putar hadiah</span><h1 style="margin-top:8px">' + esc(pname()) + '</h1><p class="small" id="tkline" style="color:rgba(244,236,216,.85)"></p></div>' +
+    app.innerHTML = '<div class="center" style="padding-top:18px"><span class="tag">Putar hadiah</span><h1 style="margin-top:8px">' + esc(pname() || 'Uji') + '</h1><p class="small" id="tkline" style="color:rgba(244,236,216,.85)"></p></div>' +
       '<div class="reel" id="reel"><div class="mark"></div><div class="strip" id="strip"></div></div>' +
       '<div id="spinres" aria-live="polite"></div>' +
       '<button class="btn sun" id="spinbtn" data-act="spin"></button>' +
+      (isDev() ? '<div class="card devbox"><b>🛠️ Mode uji</b><p class="small" style="margin:4px 0 8px">Putaran tanpa batas, tidak memakai tiket, tidak masuk Hadiahku, dan tidak bisa ditukar.</p><div class="devbtns"><button class="btn sec" data-act="dev100">Putar 100x (hitung saja)</button><button class="btn ghost" data-act="devreset">Reset hitungan</button></div><p class="small" id="devsum"></p><button class="btn ghost" data-act="devoff">Keluar mode uji</button></div>' : '') +
       '<div class="card"><b>Hadiahku</b><ul class="plist" id="plist"></ul></div>' +
       '<button class="btn sec" data-act="gback">Kembali</button>';
     var list = CB.hadiahList(), h = '', i; for (i = 0; i < 12; i++) h += itemHtml(list[i % list.length]);
@@ -3155,10 +3169,11 @@ body{overflow-x:hidden}
     paintGacha(); window.scrollTo(0, 0);
   }
   function paintGacha() {
-    var tk = tickets(), b = $('#spinbtn'); if (!b) return;
-    $('#tkline').textContent = 'Tiket tersisa: ' + tk + ' · Ending ditemukan ' + foundEnds().length + '/6';
-    b.disabled = spinning || tk < 1;
-    b.textContent = spinning ? 'Memutar...' : (tk > 0 ? 'Putar (pakai 1 tiket)' : 'Tiket habis, temukan ending baru');
+    var tk = tickets(), b = $('#spinbtn'), dv = isDev(); if (!b) return;
+    $('#tkline').textContent = dv ? 'MODE UJI · putaran tanpa batas' : 'Tiket tersisa: ' + tk + ' · Ending ditemukan ' + foundEnds().length + '/6';
+    b.disabled = spinning || (!dv && tk < 1);
+    b.textContent = spinning ? 'Memutar...' : (dv ? 'Putar (uji, tanpa tiket)' : (tk > 0 ? 'Putar (pakai 1 tiket)' : 'Tiket habis, temukan ending baru'));
+    var ds = $('#devsum'); if (ds) ds.innerHTML = devSummary();
     var sp = spins().slice().reverse(), h = '';
     sp.forEach(function (x) {
       if (spinning && x.k === pendingK) return;
@@ -3169,19 +3184,22 @@ body{overflow-x:hidden}
     $('#plist').innerHTML = h || '<li class="z"><span class="n small">Belum ada putaran.</span></li>';
   }
   function doSpin() {
-    if (spinning || tickets() < 1) return;
-    var sp = spins(), k = sp.length + 1, pz = CB.drawPrize(pname(), k);
+    var dv = isDev();
+    if (spinning || (!dv && tickets() < 1)) return;
+    var sp = spins(), k = sp.length + 1, pz = dv ? devPick() : CB.drawPrize(pname(), k);
     var rec = { k: k, nama: pz.nama, emoji: pz.emoji, zonk: pz.zonk, at: Date.now(), claimed: false };
-    sp.push(rec); sset('cb_spins', sp);
+    if (dv) { devStat.n++; devStat.by[pz.nama] = (devStat.by[pz.nama] || 0) + 1; k = -1; rec.k = -1; }
+    else { sp.push(rec); sset('cb_spins', sp); }
     spinning = true; pendingK = k; $('#spinres').innerHTML = ''; paintGacha();
     var W = buildStrip(pz), reel = $('#reel'), strip = $('#strip');
     var x = W * 100 + 54 - reel.clientWidth / 2 + (Math.random() - .5) * 28;
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 0.01 : 3.8;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 0.01 : (dv ? 1.3 : 3.8);
     strip.style.transition = 'transform ' + dur + 's cubic-bezier(.1,.75,.12,1)';
     strip.style.transform = 'translateX(' + (-x).toFixed(1) + 'px)';
     setTimeout(function () {
       spinning = false; pendingK = 0;
       if (st.screen !== 'gacha' || !$('#spinres')) return;
+      if (dv) { $('#spinres').innerHTML = '<div class="hint center">' + rec.emoji + ' <b>' + esc(rec.nama) + '</b> · mode uji, tidak tercatat</div>'; paintGacha(); return; }
       $('#spinres').innerHTML = rec.zonk
         ? '<div class="hint center">' + rec.emoji + ' <b>' + esc(rec.nama) + '</b>. Temukan ending lain untuk mendapat tiket baru.</div>'
         : '<div class="prize won"><span class="em">' + rec.emoji + '</span><div><b>Selamat, ' + esc(rec.nama) + '!</b><br><span class="small">Untuk ' + esc(pname()) + '. Tunjukkan layar ini ke petugas, lalu ketuk Tukar di daftar bawah.</span></div></div>';
@@ -3253,6 +3271,12 @@ body{overflow-x:hidden}
       st.res = null; startRun();
     } else if (act === 'gacha') {
       st.screen = 'gacha'; render();
+    } else if (act === 'dev100') {
+      var q; for (q = 0; q < 100; q++) { var z = devPick(); devStat.n++; devStat.by[z.nama] = (devStat.by[z.nama] || 0) + 1; } paintGacha();
+    } else if (act === 'devreset') {
+      devStat = { n: 0, by: {} }; paintGacha();
+    } else if (act === 'devoff') {
+      sset('cb_dev', false); devStat = { n: 0, by: {} }; st.screen = st.res ? 'res' : 'intro'; render(); toast('Mode uji dimatikan');
     } else if (act === 'spin') {
       doSpin();
     } else if (act === 'claim') {
@@ -3290,6 +3314,10 @@ body{overflow-x:hidden}
   /* ---------------- ROUTER ---------------- */
   function route() {
     var h = (location.hash || '').replace('#', '');
+    if (h === 'dev' || h === 'dev-off') {
+      sset('cb_dev', h === 'dev'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+      h = ''; toast(h === '' && isDev() ? 'Mode uji aktif' : 'Mode uji dimatikan');
+    }
     $('#game').hidden = h === 'papan';
     $('#papan').hidden = true;
     if (h === 'papan') showPapan(); else render();
