@@ -21,9 +21,9 @@
    ===================================================================== */
 window.CB_CONFIG = {
   hadiah: [
-    { nama: 'Beng-Beng',        emoji: '🍫', ikon: 'img/hadiah/bengbeng.svg',  bobot: 35 },
-    { nama: 'Superstar',        emoji: '⭐', ikon: 'img/hadiah/superstar.svg', bobot: 35 },
-    { nama: 'Misterius',        emoji: '❓', ikon: 'img/hadiah/misterius.svg', bobot: 15 },
-    { nama: 'Kurang beruntung', emoji: '😅', ikon: 'img/hadiah/zonk.svg',      bobot: 15, zonk: true }
+    { nama: 'Beng-Beng',        emoji: '🍫', ikon: 'img/hadiah/bengbeng_ikon.png',  bobot: 35 },
+    { nama: 'Superstar',        emoji: '⭐', ikon: 'img/hadiah/superstar_ikon.png', bobot: 35 },
+    { nama: 'Misterius',        emoji: '❓', ikon: 'img/hadiah/misterius_ikon.png', bobot: 15 },
+    { nama: 'Kurang beruntung', emoji: '😅', ikon: 'img/hadiah/zonk_ikon.png',      bobot: 15, zonk: true }
   ]
 };
